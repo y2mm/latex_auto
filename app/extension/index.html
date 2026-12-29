@@ -1,32 +1,36 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="utf-8">
   <title>LaTeX Auto</title>
   <link href="index.css" rel="stylesheet">
 </head>
 <body>
   <div class="container">
-    <h2 class="heading">LaTeX Auto</h2>
-    <form id="apiKeyForm" class="form">
-      <div>
-        <input type="password" id="apiKeyInput" className="apiKeyInput" class="input" placeholder="Enter your API key">
-      </div>
-      <div>
-        <label for="modelType" class="label">Model Type</label>
-        <select id="modelType" name="modelType" class="input">
-          <option value="openai">OpenAI</option>
-          <option value="gemini">Gemini</option>
-          <option value="claude">Claude</option>
-          <option value="groq">Groq</option>
-        </select>
-      </div>
-      <button id='submitButton' type="submit" class="button">
-        Save API Key
-
-      </button>
+    <h1 class="heading">LaTeX Auto</h1>
+    <form id="apiKeyForm" autocomplete="off">
+      <fieldset id="settings" class="form" disabled>
+        <div>
+          <label for="modelType" class="label">Provider</label>
+          <select id="modelType" class="input">
+            <option value="openai">OpenAI</option>
+            <option value="gemini">Gemini</option>
+            <option value="claude">Claude</option>
+            <option value="groq">Groq</option>
+          </select>
+        </div>
+        <div>
+          <label for="apiKeyInput" class="label">API key</label>
+          <input type="password" id="apiKeyInput" class="input" placeholder="Enter your API key"
+                 required autocomplete="off" spellcheck="false">
+        </div>
+        <p class="note">Chrome stores the key for this session. Autocomplete sends nearby LaTeX to your provider. Edits send your selection and instructions.</p>
+        <button id="submitButton" type="submit" class="button">Save API Key</button>
+        <button id="clearButton" type="button" class="clear" hidden>Clear key</button>
+      </fieldset>
     </form>
-    <div id="result" class="result"></div>
+    <div id="result" class="result" role="status"></div>
   </div>
   <script src="index.js"></script>
 </body>
-</html> 
+</html>

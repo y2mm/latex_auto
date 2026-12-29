@@ -1,12 +1,14 @@
 {
   "manifest_version": 3,
   "name": "LaTeX Auto",
-  "version": "1.0",
-  "description": "A Chrome extension for LaTeX automation",
-  "permissions": [
-    "activeTab",
-    "storage",
-    "scripting"
+  "version": "1.0.1",
+  "description": "Edit and complete LaTeX in Overleaf.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://api.openai.com/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://api.anthropic.com/*",
+    "https://api.groq.com/*"
   ],
   "action": {
     "default_popup": "index.html"
@@ -17,24 +19,14 @@
   },
   "content_scripts": [
     {
-      "matches": ["https://www.overleaf.com/*"],
+      "matches": ["https://www.overleaf.com/project/*"],
+      "world": "MAIN",
+      "js": ["editor.js"]
+    },
+    {
+      "matches": ["https://www.overleaf.com/project/*"],
       "js": ["content.js"],
       "css": ["content.css"]
     }
-  ],
-  "commands": {
-    "edit-selection": {
-      "suggested_key": {
-        "mac": "Command+K",
-        "default": "Ctrl+K"
-      },
-      "description": "Edit selected text"
-    }
-  },
-  "web_accessible_resources": [
-    {
-      "resources": ["*.js", "*.css"],
-      "matches": ["https://www.overleaf.com/*"]
-    }
   ]
-} 
+}

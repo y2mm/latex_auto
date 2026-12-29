@@ -2,23 +2,18 @@
 body {
   background-color: #111827; /* bg-gray-900 */
   color: #f3f4f6; /* text-gray-100 */
-  min-height: 100%;
-  width: 90vw;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.5rem; /* p-6 */
+  margin: 0;
+  width: 340px;
+  padding: 0.5rem;
   font-family: system-ui, -apple-system, sans-serif; /* font-sans */
 }
 
 /* Container styles */
 .container {
-  width: 100%;
-  max-width: 600px; /* Increased from 28rem */
   background-color: #1f2937; /* bg-gray-800 */
   border-radius: 0.5rem; /* rounded-lg */
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); /* shadow-xl */
-  padding: 2rem; /* p-8 */
+  padding: 1.25rem;
   border: 1px solid #374151; /* border border-gray-700 */
 }
 
@@ -26,7 +21,7 @@ body {
 .heading {
   font-size: 1.5rem; /* text-2xl */
   font-weight: 700; /* font-bold */
-  margin-bottom: 1.5rem; /* mb-6 */
+  margin: 0 0 1rem;
   text-align: center;
   color: white; /* text-white */
 }
@@ -35,7 +30,10 @@ body {
 .form {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem; /* space-y-6 */
+  gap: 1rem;
+  border: 0;
+  margin: 0;
+  padding: 0;
 }
 
 /* Input styles */
@@ -76,6 +74,9 @@ body {
 /* Button styles */
 .button {
   width: 100%;
+  border: 0;
+  font-size: 1rem;
+  cursor: pointer;
   padding: 0.75rem 1rem; /* py-3 px-4 */
   background-color: #9333ea; /* bg-purple-600 */
   color: white;
@@ -100,9 +101,22 @@ body {
   --tw-ring-offset-color: #1f2937; /* ring-offset-gray-800 */
 }
 
-/* Result message styles */
+.clear {
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  color: #d8b4fe;
+  font-size: 0.875rem;
+}
+
+.note, .result {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: #d1d5db;
+}
+
 .result {
-  margin-top: 1.5rem; /* mt-6 */
-  font-size: 0.875rem; /* text-sm */
-  color: #9ca3af; /* text-gray-400 */
+  margin-top: 1rem;
+  text-align: center;
 }

@@ -13,6 +13,13 @@ This application provides intelligent autocompletion for LaTeX documents with an
 - **Context-Aware Suggestions**: Provides relevant suggestions based on the current document context
 
 
-## Next Steps
-- Update the UI to have a loading icon during API calls
-- AI completion focuses on instructional queries e.g. % make me a paragraph on the declaration of independence
+## Try it in Chrome
+
+1. Enable Developer mode at `chrome://extensions`, choose **Load unpacked**, and select `app/extension`. Reload any open Overleaf project tabs.
+2. In the LaTeX Auto popup, select OpenAI, Gemini, Claude, or Groq and save a key for that provider. Chrome keeps one key in session storage. Re-enter it after restarting Chrome or reloading the extension.
+3. In Overleaf's editable LaTeX code editor, select text and click **Edit** or press Ctrl+K (Cmd+K on macOS). Enter an instruction and press Enter. The extension sends the selection and instruction to your chosen provider.
+4. Pause after typing an unfinished command such as `\sec` or a comment such as `% Write the quadratic formula`. Autocomplete sends the current line and nearby text to the provider. Press Right Arrow to insert the preview or Escape to dismiss it. Comment completions start on the next line.
+
+## Development
+
+From `app`, run `npm test` with Node.js 22.12 or later for the worker and provider tests. They use simulated API responses. Run `npm run build` to copy the unpacked extension to `app/build`.
